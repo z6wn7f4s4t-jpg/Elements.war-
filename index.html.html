@@ -45,7 +45,7 @@ h1{font-size:34px;font-weight:900;color:var(--gold)}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 
 <script>
-const $=s=>document.querySelector(s),rnd=(a,b)=>a+Math.random()*(b-a);
+window.onerror=function(m){let d=document.getElementById('err');if(!d){d=document.createElement('div');d.id='err';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#000e;color:#ffb4a0;padding:10px;font:13px monospace;direction:ltr;border-radius:10px;white-space:pre-wrap';document.body.appendChild(d)}const t=/THREE|GLTF|Effect|Unreal/.test(String(m))?'مكتبة الرسوم ما اتحمّلت، تأكد من الإنترنت وحدّث الصفحة.\n':'';d.textContent=t+'خطأ: '+m;};const $=s=>document.querySelector(s),rnd=(a,b)=>a+Math.random()*(b-a);
 const E=[['نار','Fire',0xff5a1f],['ماء','Water',0x2fa8ff],['نبات','Plant',0x56d656],['برق','Lightning',0xffd92e]];
 // each element beats the next one: water > fire > plant > lightning > water
 const BEATS={1:0,0:2,2:3,3:1};
@@ -75,7 +75,7 @@ water(){heavy(90,35,.6,.5);noise('lowpass',900,100,1.1,.8);noise('bandpass',350,
 wood(){tone(90,60,.5,.25,'sawtooth');for(let i=0;i<7;i++)noise('bandpass',rnd(800,2500),600,.04,.5,i*.05,5)},
 thunder(){heavy(60,24,1.6,.9,.05);noise('lowpass',400,40,3,.6,.25);noise('highpass',6000,1200,.12,.9);noise('lowpass',1200,50,1.8,.8,.04);tone(70,30,1.2,.5);for(let i=0;i<6;i++)noise('bandpass',rnd(1500,5000),800,.03,.5,rnd(0,.25),3)},
 heal(){[523,659,784].forEach((f,i)=>tone(f,f*1.01,.6,.12,'sine',i*.1))},win(){[392,523,659,784].forEach((f,i)=>tone(f,f,.5,.2,'triangle',i*.18))}};
-const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;document.body.prepend(R.domElement);
+menu();const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;document.body.prepend(R.domElement);
 const S=new THREE.Scene();S.background=new THREE.Color(0x8fb8a0);S.fog=new THREE.Fog(0x8fb8a0,22,60);
 const C=new THREE.PerspectiveCamera(50,1,.1,100);
 let post=null;const size=()=>{R.setSize(innerWidth,innerHeight);post&&post.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()};onresize=size;size();
